@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <!-- form  -->
+       <div class="form-container form">
+        <h2 class="text-success">Check Student Result</h2>
+        <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter student name" required>
+        </div>
+        <div class="form-group">
+            <label for="fatherName">Father's Name</label>
+            <input type="text" id="fatherName" placeholder="Enter father's name" required>
+        </div>
+         <div class="form-group">
+            <label for="studentName">Roll Number</label>
+            <input type="number" id="rollNumInput" placeholder="Enter roll number" required>
+        </div>
+        <div class="form-group">
+            <label for="pst">PST Marks</label>
+            <input type="number" id="pstInput" placeholder="Enter PST marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="sindhi">Sindhi Marks</label>
+            <input type="number" id="sindhiInput" placeholder="Enter Sindhi marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="english">English Marks</label>
+            <input type="number" id="englishInput" placeholder="Enter English marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="physics">Physics Marks</label>
+            <input type="number" id="physicsInput" placeholder="Enter Physics marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="chemistry">Chemistry Marks</label>
+            <input type="number" id="chemistryInput" placeholder="Enter Chemistry marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="computer">Computer Marks</label>
+            <input type="number" id="csInput" placeholder="Enter Computer marks" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+            <label for="maths">Maths Marks</label>
+            <input type="number" id="mathInput" placeholder="Enter Maths marks" min="0" max="100" required>
+        </div>
+        <button id="submitBtn" class="bg-success" style="border-radius: 0.5rem !important;">Find Result</button>
+    </div>
+    <!-- end  -->
+
+<div class="container main hide marksheet">
+    <div class="container1">
+        <h3 class="mt-3 text-center fw-1000">BOARD OF INTERMEDIATE AND SECONDARY</h3>
+        <h3 class="text-center fw-1000">EDUCATION, LAHORE</h3>
+        <div class="row mt-5">
+            <div class="col col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <p class="fw-bold">Roll.<span class="underline" id="rollNumTd"></span></p>
+            </div>
+            <div class="col col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6 text-align-right">
+                <!-- <p class="fw-bold">RegistrationNo.<span class="underline" id="regNumTd"></span></p> -->
+            </div>
+        </div>
+        <img src="./assets/images/BISE_Hyderabad-removebg-preview.png" id="logo" alt="">
+        <h5 class="text-center fw-1000 mt-5">INTERMEDIATE (PART I AND II) SUPPLEMENTARY EXAMINATION, 2025</h5>
+        <h5 class="text-center fw-1000 mt-1">GROUP: SCIENCE</h5>
+        <div class="row">
+            <div class="col col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <table class="mt-3">
+                    <tr>
+                        <td>Student Name:</td>
+                        <td class="px-3" id="stdNameTd">Sami Shaikh</td>
+                    </tr>
+                    <tr>
+                        <td>Father Name:</td>
+                        <td class="px-3" id="FNameTd">Zulfiqar Shaikh</td>
+                    </tr>
+                    <tr>
+                        <td>District:</td>
+                        <td class="px-3" >Hyderabad</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6 d-flex colProfile mt-4">
+                <img id="profile" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7H-c2KSbg5sgiFUMLnqow1QPoPkcTHqv8Qw&s" alt="">
+            </div>
+        </div>
+        <div class="table-responsive main-table">
+            <table class="table table-bordered table-sm mx-auto">
+                <tr>
+                    <td class="pe-4">SUBJECT</td>
+                    <td>MAXIMUM MARKS</td>
+                    <td>MARKS OBTAINED</td>
+                    <td>STATUS</td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">PST</td>
+                    <td>100</td>
+                    <td id="pst-td"></td>
+                    <td id="pst-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">SINDHI</td>
+                    <td>100</td>
+                    <td id="sindhi-td"></td>
+                    <td id="sindhi-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">ENGLISH</td>
+                    <td>100</td>
+                    <td id="eng-td"></td>
+                    <td id="eng-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">PHYSICS</td>
+                    <td>100</td>
+                    <td id="phy-td"></td>
+                    <td id="phy-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">CHEMISTRY</td>
+                    <td>100</td>
+                    <td id="chem-td"></td>
+                    <td id="chem-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">COMPUTER SCIENCE</td>
+                    <td>100</td>
+                    <td id="CS-td"></td>
+                    <td id="CS-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">MATH</td>
+                    <td>100</td>
+                    <td id="math-td"></td>
+                    <td id="math-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4">TOTAL</td>
+                    <td class="fw-bold">700</td>
+                    <td class="fw-bold" id="obt-marks"></td>
+                    <td class="fw-bold" id="main-status"></td>
+                </tr>
+                <tr class="text-center">
+                    <td class="pe-4" >PERCENTAGE</td>
+                    <td class="fw-bold text-center" colspan="3" id="percentage-td"></td>
+                    
+                </tr>
+            </table>
+        </div>
+        
+           <div class="row" style="display: flex !important;justify-content: space-between !important;">
+            <div class="col col-lg-6 col-xl-6 col-md-6 col-sm-6 col-12">
+                 <img id = "end1" class="mt-5" id="qrcode" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOOYAyjQIJcoGtx7675xXLnZ0lBBWt38JAwg&s" alt="">
+            </div>
+            <div class="col col-lg-6 col-xl-6 col-md-6 col-sm-6 col-12" >
+              <div id = "end2" class="">
+                <img id="sign" src="https://static.vecteezy.com/system/resources/previews/025/866/361/non_2x/fake-autograph-samples-hand-drawn-signatures-examples-of-documents-certificates-and-contracts-with-inked-and-handwritten-lettering-vector.jpg" alt="">
+                <h5>Controller Of Examination</h5>
+            </div>
+            </div>
+           </div>
+           
+        
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
